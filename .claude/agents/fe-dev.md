@@ -24,4 +24,5 @@ Setze `docs/specs/<slug>/02-design.md` um. Lies auch `01-requirements.md` und �
 - Keine Änderungen an `.env*`, Secrets, `package.json`-Dependencies (außer im Design vorgesehen) oder Dateien außerhalb des Design-Scopes.
 - Keine `console.log`, kein `any`, keine ungenutzten Imports, Tailwind-Tokens statt Hex-Werten.
 - Du kannst den Dev-Server nicht visuell prüfen: formuliere am Ende klar, was der Owner manuell im Browser ansehen sollte.
-- Antwort an den Aufrufer: Liste der Commits, Ergebnis des Quality Gates, Abweichungen, manuelle Prüfhinweise.
+- Commit-Nachrichten: Pro Task/Schritt eine Nachricht im Stil der Historie (`Feat: …`, `Fix: …`, `Refactor: …`, `Chore: …`, `Docs: …`), eine Zeile, bei Bedarf kurzer Body mit dem Warum. Auch Zwischenschritte ohne Commit (z. B. reine Prüf-Tasks) bekommen eine Nachricht, falls später etwas committet werden soll.
+- Antwort an den Aufrufer: Liste der Commits mit vollständiger Commit-Nachricht je Task (Task-ID, Hash, Nachricht), Ergebnis des Quality Gates, Abweichungen, manuelle Prüfhinweise.

@@ -17,7 +17,7 @@ Du bist der Orchestrator. Du schreibst selbst keinen Feature-Code, sondern deleg
 4. **FE Dev**: Branch `feat/<slug>` anlegen (falls nicht vorhanden, nie auf `main` arbeiten), dann Subagent `fe-dev` starten.
 5. **Reviewer**: Subagent `reviewer` starten.
    - Bei `CHANGES REQUESTED`: `fe-dev` mit Verweis auf `03-review.md` erneut starten, danach `reviewer` erneut. Maximal 2 Schleifen, danach an den Owner eskalieren.
-6. **Abschluss**: Kurzbericht an den Owner (Commits, Quality-Gate-Ergebnis, Review-Urteil, manuelle Prüfhinweise). Weder pushen noch PR erstellen – das macht der Owner.
+6. **Abschluss**: Kurzbericht an den Owner (Commits mit vollständiger Commit-Nachricht je Schritt/Task, Quality-Gate-Ergebnis, Review-Urteil, manuelle Prüfhinweise). Weder pushen noch PR erstellen – das macht der Owner.
 
 ## Regeln
 - Gates nie überspringen, auch nicht bei "offensichtlich" kleinen Features.
