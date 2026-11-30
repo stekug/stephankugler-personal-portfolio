@@ -24,8 +24,6 @@ export default function ProjektCarousel() {
         slidesPerView={1}
         navigation={true}
         pagination={{ clickable: true, el: ".swiper-custom-pagination" }}
-        onSlideChange={() => console.log("slide change")}
-        onSwiper={(swiper) => console.log(swiper)}
       >
         {filteredProjects.map((project) => (
           <SwiperSlide key={project.id}>

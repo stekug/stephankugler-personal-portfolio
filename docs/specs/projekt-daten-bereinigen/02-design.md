@@ -89,9 +89,9 @@ Server Actions sind nicht betroffen.
 
 ## 7. Tasks
 
-- **T-1** – `app/_types/Projext.ts`: `image: string | null`. `app/_components/Project.tsx`: `<Image>` nur bei gesetztem `image` rendern. Formatieren mit Prettier. Das Quality Gate bleibt grün, weil die Daten noch nicht geändert sind. *(AK-7, AK-11, AK-12)*
-- **T-2** – `data/projects.json`: Einträge id 3 und id 5 entfernen. EFTA-Titel trimmen, `tech` auf `"Cinema 4D, Unreal Engine"` setzen, `image` auf `null` setzen. Formatieren mit Prettier und Quality Gate ausführen. *(AK-1, AK-2, AK-3, AK-4, AK-5, AK-6, AK-7, AK-11, AK-12)*
-- **T-3** – `app/_components/ProjektCarousel.tsx`: Props `onSlideChange` und `onSwiper` entfernen. Prüfen, dass `grep -r "console.log" app/` keine Treffer liefert, dann Quality Gate ausführen. *(AK-8, AK-12)*
+- [x] **T-1** – `app/_types/Projext.ts`: `image: string | null`. `app/_components/Project.tsx`: `<Image>` nur bei gesetztem `image` rendern. Formatieren mit Prettier. Das Quality Gate bleibt grün, weil die Daten noch nicht geändert sind. *(AK-7, AK-11, AK-12)*
+- [x] **T-2** – `data/projects.json`: Einträge id 3 und id 5 entfernen. EFTA-Titel trimmen, `tech` auf `"Cinema 4D, Unreal Engine"` setzen, `image` auf `null` setzen. Formatieren mit Prettier und Quality Gate ausführen. *(AK-1, AK-2, AK-3, AK-4, AK-5, AK-6, AK-7, AK-11, AK-12)*
+- [x] **T-3** – `app/_components/ProjektCarousel.tsx`: Props `onSlideChange` und `onSwiper` entfernen. Prüfen, dass `grep -r "console.log" app/` keine Treffer liefert, dann Quality Gate ausführen. *(AK-8, AK-12)*
 - **T-4** – Tastaturbedienung des Carousels im Browser prüfen (Tab zu Pfeilen/Bullets, Enter/Space). Falls sie nicht funktioniert und der Owner gemäß R-1 zustimmt: `A11y` aus `swiper/modules` importieren und in `modules` aufnehmen, dann Quality Gate ausführen. Lehnt der Owner ab, entfällt T-4 und AK-9 wird entsprechend angepasst. *(AK-9, AK-12)*
 - **T-5** – Manuelle Abnahme mit `npm run dev`: Das Code-Carousel zeigt genau Mealove und The Wild Oasis. Die 3D-Sektion zeigt genau EFTA. Pfeile und Pagination funktionieren per Maus (und Tastatur, wenn T-4 umgesetzt ist). Darstellung bei 375 px, 768 px und 1280 px ohne leere Slides oder Layout-Bruch. Browser-Konsole frei von Fehlern und Logs. Abschließend das Quality Gate ausführen. Keine Code-Änderung, nur Verifikation. *(AK-3, AK-4, AK-8, AK-9, AK-10, AK-11, AK-12)*
 
@@ -114,3 +114,7 @@ Server Actions sind nicht betroffen.
 
 ## Entscheidungen des Owners
 - R-1 / AK-9: Option a. Das Swiper-Modul `A11y` wird ergänzt, sofern der Browser-Test in T-4 die fehlende Tastaturbedienung bestätigt. Keine neue Dependency.
+
+## Abweichungen
+- T-4 nicht umgesetzt: Die Tastaturprüfung im Browser ist für den Agenten nicht möglich. Die Owner-Entscheidung macht `A11y` von diesem Browser-Test abhängig. Offen: Owner prüft Tab/Enter auf Pfeilen und Bullets. Bei fehlender Bedienbarkeit wird `A11y` aus `swiper/modules` in `ProjektCarousel.tsx` ergänzt.
+- T-5 (manuelle Abnahme) liegt beim Owner.
