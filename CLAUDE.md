@@ -34,6 +34,7 @@ Next.js 15 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS 3 · 
 ## Git
 - Nie direkt auf `main` arbeiten. Branch-Schema: `feat/<slug>`, `fix/<slug>`, `chore/<slug>`.
 - Commit-Messages im Stil der Historie: `Feat: …`, `Fix: …`, `Refactor: …`, `Chore: …`, `Docs: …`.
+- **Claude und alle Agenten committen nie von selbst.** Änderungen bleiben uncommittet im Arbeitsbaum; der Owner prüft sie und committet kleinteilig selbst. Claude schlägt nur Commit-Nachrichten mit Dateiliste vor.
 - PRs erstellt der Owner manuell. Agenten pushen nicht und mergen nicht.
 
 ## Agent-Workflow
