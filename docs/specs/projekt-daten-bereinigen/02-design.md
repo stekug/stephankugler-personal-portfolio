@@ -12,19 +12,20 @@ Reine Bereinigung ohne neue Komponenten:
 4. **Carousel:** Die Props `onSlideChange` und `onSwiper` in `ProjektCarousel.tsx` fallen ersatzlos weg. Sie haben nur geloggt, also ändert sich am Verhalten nichts.
 
 Echte Alternativen gibt es nur beim Typ:
+
 - **Option A (empfohlen):** Den gemeinsamen Typ auf `image: string | null` erweitern und das Bild in `Project.tsx` bedingt rendern. Das ist minimal, ehrlich zu den Daten und robust für künftige Einträge ohne Bild.
 - **Option B:** `image` bei EFTA weglassen oder auf `""` setzen und den Typ unverändert lassen. Bei einem weggelassenen Feld scheitert der Typecheck trotzdem (`image?: undefined` im Union-Mitglied). `""` widerspricht Entscheidung 2 und würde bei einer Code-Karte einen Laufzeitfehler in `next/image` erzeugen. Verworfen.
 
 ## 2. Betroffene Dateien
 
-| Pfad | neu/ändern/löschen | Zweck |
-|---|---|---|
-| `data/projects.json` | ändern | id 3 und 5 entfernen. EFTA: Titel trimmen, `tech` = "Cinema 4D, Unreal Engine", `image` = `null` |
-| `app/_types/Projext.ts` | ändern | `image: string \| null` |
-| `app/_components/Project.tsx` | ändern | `<Image>` nur rendern, wenn `image` gesetzt ist |
-| `app/_components/ProjektCarousel.tsx` | ändern | `onSlideChange`- und `onSwiper`-Props mit `console.log` entfernen. Optional `A11y`-Modul ergänzen, siehe Risiko R-1 bzw. T-4 |
-| `public/projects/*` | unverändert | `mealove.png` und `thewildoasiswebsite.png` werden weiter von id 1/2 genutzt. Es gibt keine verwaisten Dateien, also wird nichts gelöscht |
-| `app/_components/Project3D.tsx`, `Projects3D.tsx`, `Work3D.tsx`, `IframeVideo.tsx` | unverändert | `image` wird dort nicht verwendet. Der Filter auf `type === "3d"` liefert danach automatisch nur EFTA |
+| Pfad                                                                               | neu/ändern/löschen | Zweck                                                                                                                                     |
+| ---------------------------------------------------------------------------------- | ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `data/projects.json`                                                               | ändern             | id 3 und 5 entfernen. EFTA: Titel trimmen, `tech` = "Cinema 4D, Unreal Engine", `image` = `null`                                          |
+| `app/_types/Projext.ts`                                                            | ändern             | `image: string \| null`                                                                                                                   |
+| `app/_components/Project.tsx`                                                      | ändern             | `<Image>` nur rendern, wenn `image` gesetzt ist                                                                                           |
+| `app/_components/ProjektCarousel.tsx`                                              | ändern             | `onSlideChange`- und `onSwiper`-Props mit `console.log` entfernen. Optional `A11y`-Modul ergänzen, siehe Risiko R-1 bzw. T-4              |
+| `public/projects/*`                                                                | unverändert        | `mealove.png` und `thewildoasiswebsite.png` werden weiter von id 1/2 genutzt. Es gibt keine verwaisten Dateien, also wird nichts gelöscht |
+| `app/_components/Project3D.tsx`, `Projects3D.tsx`, `Work3D.tsx`, `IframeVideo.tsx` | unverändert        | `image` wird dort nicht verwendet. Der Filter auf `type === "3d"` liefert danach automatisch nur EFTA                                     |
 
 Der Dateiname `Projext.ts` (Tippfehler) bleibt bewusst unverändert. Eine Umbenennung ist Out of Scope.
 
@@ -44,7 +45,9 @@ Es gibt keine neuen Komponenten und keine Änderung an Server-/Client-Grenzen.
   ```
 - `Project` bleibt Server Component (Props-Signatur unverändert):
   ```ts
-  interface Props { project: Project } // Project.image: string | null
+  interface Props {
+    project: Project;
+  } // Project.image: string | null
   ```
   Darstellung: `{image && <Image src={image} … />}`. Alle übrigen Attribute (`width`, `height`, `alt`, `quality`, `className`) bleiben gleich.
 - `Project3D` und `Projects3D` bleiben unverändert (Server Components).
@@ -55,18 +58,20 @@ Datenfluss: `projects.json` → statischer Import → `filter(type)` → Props. 
 
 **`data/projects.json` (Sollzustand, 3 Einträge):**
 
-| id | title | type | tech | github | image | video |
-|---|---|---|---|---|---|---|
-| "1" | Mealove | code | unverändert | unverändert | `/projects/mealove.png` | null |
-| "2" | The Wild Oasis | code | unverändert | unverändert | `/projects/thewildoasiswebsite.png` | null |
-| "4" | `EFTA - Flight School Training Academy` (ohne Leerzeichen am Ende) | 3d | `Cinema 4D, Unreal Engine` | null | `null` | unverändert |
+| id  | title                                                              | type | tech                       | github      | image                               | video       |
+| --- | ------------------------------------------------------------------ | ---- | -------------------------- | ----------- | ----------------------------------- | ----------- |
+| "1" | Mealove                                                            | code | unverändert                | unverändert | `/projects/mealove.png`             | null        |
+| "2" | The Wild Oasis                                                     | code | unverändert                | unverändert | `/projects/thewildoasiswebsite.png` | null        |
+| "4" | `EFTA - Flight School Training Academy` (ohne Leerzeichen am Ende) | 3d   | `Cinema 4D, Unreal Engine` | null        | `null`                              | unverändert |
 
 `subtitle` und `description` von EFTA bleiben unverändert (keine inhaltlichen Umschreibungen, siehe Non-Goals).
 
 **`app/_types/Projext.ts`:**
+
 ```ts
 image: string | null;
 ```
+
 Die übrigen Felder bleiben unverändert. Eine stärkere Typisierung, z. B. `type: "code" | "3d"` oder eine Validierung des JSON, ist Out of Scope.
 
 Server Actions sind nicht betroffen.
@@ -89,32 +94,34 @@ Server Actions sind nicht betroffen.
 
 ## 7. Tasks
 
-- [x] **T-1** – `app/_types/Projext.ts`: `image: string | null`. `app/_components/Project.tsx`: `<Image>` nur bei gesetztem `image` rendern. Formatieren mit Prettier. Das Quality Gate bleibt grün, weil die Daten noch nicht geändert sind. *(AK-7, AK-11, AK-12)*
-- [x] **T-2** – `data/projects.json`: Einträge id 3 und id 5 entfernen. EFTA-Titel trimmen, `tech` auf `"Cinema 4D, Unreal Engine"` setzen, `image` auf `null` setzen. Formatieren mit Prettier und Quality Gate ausführen. *(AK-1, AK-2, AK-3, AK-4, AK-5, AK-6, AK-7, AK-11, AK-12)*
-- [x] **T-3** – `app/_components/ProjektCarousel.tsx`: Props `onSlideChange` und `onSwiper` entfernen. Prüfen, dass `grep -r "console.log" app/` keine Treffer liefert, dann Quality Gate ausführen. *(AK-8, AK-12)*
-- **T-4** – Tastaturbedienung des Carousels im Browser prüfen (Tab zu Pfeilen/Bullets, Enter/Space). Falls sie nicht funktioniert und der Owner gemäß R-1 zustimmt: `A11y` aus `swiper/modules` importieren und in `modules` aufnehmen, dann Quality Gate ausführen. Lehnt der Owner ab, entfällt T-4 und AK-9 wird entsprechend angepasst. *(AK-9, AK-12)*
-- **T-5** – Manuelle Abnahme mit `npm run dev`: Das Code-Carousel zeigt genau Mealove und The Wild Oasis. Die 3D-Sektion zeigt genau EFTA. Pfeile und Pagination funktionieren per Maus (und Tastatur, wenn T-4 umgesetzt ist). Darstellung bei 375 px, 768 px und 1280 px ohne leere Slides oder Layout-Bruch. Browser-Konsole frei von Fehlern und Logs. Abschließend das Quality Gate ausführen. Keine Code-Änderung, nur Verifikation. *(AK-3, AK-4, AK-8, AK-9, AK-10, AK-11, AK-12)*
+- [x] **T-1** – `app/_types/Projext.ts`: `image: string | null`. `app/_components/Project.tsx`: `<Image>` nur bei gesetztem `image` rendern. Formatieren mit Prettier. Das Quality Gate bleibt grün, weil die Daten noch nicht geändert sind. _(AK-7, AK-11, AK-12)_
+- [x] **T-2** – `data/projects.json`: Einträge id 3 und id 5 entfernen. EFTA-Titel trimmen, `tech` auf `"Cinema 4D, Unreal Engine"` setzen, `image` auf `null` setzen. Formatieren mit Prettier und Quality Gate ausführen. _(AK-1, AK-2, AK-3, AK-4, AK-5, AK-6, AK-7, AK-11, AK-12)_
+- [x] **T-3** – `app/_components/ProjektCarousel.tsx`: Props `onSlideChange` und `onSwiper` entfernen. Prüfen, dass `grep -r "console.log" app/` keine Treffer liefert, dann Quality Gate ausführen. _(AK-8, AK-12)_
+- [x] **T-4** – Tastaturbedienung des Carousels im Browser prüfen (Tab zu Pfeilen/Bullets, Enter/Space). Falls sie nicht funktioniert und der Owner gemäß R-1 zustimmt: `A11y` aus `swiper/modules` importieren und in `modules` aufnehmen, dann Quality Gate ausführen. Lehnt der Owner ab, entfällt T-4 und AK-9 wird entsprechend angepasst. _(AK-9, AK-12)_
+- **T-5** – Manuelle Abnahme mit `npm run dev`: Das Code-Carousel zeigt genau Mealove und The Wild Oasis. Die 3D-Sektion zeigt genau EFTA. Pfeile und Pagination funktionieren per Maus (und Tastatur, wenn T-4 umgesetzt ist). Darstellung bei 375 px, 768 px und 1280 px ohne leere Slides oder Layout-Bruch. Browser-Konsole frei von Fehlern und Logs. Abschließend das Quality Gate ausführen. Keine Code-Änderung, nur Verifikation. _(AK-3, AK-4, AK-8, AK-9, AK-10, AK-11, AK-12)_
 
 ## 8. Traceability
 
-| AK | Tasks |
-|---|---|
-| AK-1 | T-2 |
-| AK-2 | T-2 |
-| AK-3 | T-2, T-5 |
-| AK-4 | T-2, T-5 |
-| AK-5 | T-2 |
-| AK-6 | T-2 |
-| AK-7 | T-1, T-2 |
-| AK-8 | T-3, T-5 |
-| AK-9 | T-4, T-5 (Konflikt siehe R-1) |
-| AK-10 | T-5 |
-| AK-11 | T-1, T-2, T-5 |
-| AK-12 | T-1, T-2, T-3, T-4, T-5 |
+| AK    | Tasks                         |
+| ----- | ----------------------------- |
+| AK-1  | T-2                           |
+| AK-2  | T-2                           |
+| AK-3  | T-2, T-5                      |
+| AK-4  | T-2, T-5                      |
+| AK-5  | T-2                           |
+| AK-6  | T-2                           |
+| AK-7  | T-1, T-2                      |
+| AK-8  | T-3, T-5                      |
+| AK-9  | T-4, T-5 (Konflikt siehe R-1) |
+| AK-10 | T-5                           |
+| AK-11 | T-1, T-2, T-5                 |
+| AK-12 | T-1, T-2, T-3, T-4, T-5       |
 
 ## Entscheidungen des Owners
+
 - R-1 / AK-9: Option a. Das Swiper-Modul `A11y` wird ergänzt, sofern der Browser-Test in T-4 die fehlende Tastaturbedienung bestätigt. Keine neue Dependency.
 
 ## Abweichungen
-- T-4 nicht umgesetzt: Die Tastaturprüfung im Browser ist für den Agenten nicht möglich. Die Owner-Entscheidung macht `A11y` von diesem Browser-Test abhängig. Offen: Owner prüft Tab/Enter auf Pfeilen und Bullets. Bei fehlender Bedienbarkeit wird `A11y` aus `swiper/modules` in `ProjektCarousel.tsx` ergänzt.
+
+- T-4: Der Browser-Test entfiel. Die fehlende Tastaturbedienung ist stattdessen statisch im Swiper-Quellcode belegt (siehe 03-review.md, F-1). `A11y` wurde daher gemäß Owner-Entscheidung ergänzt, ohne neue Dependency.
 - T-5 (manuelle Abnahme) liegt beim Owner.
