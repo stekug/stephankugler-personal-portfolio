@@ -31,11 +31,12 @@ export default function Form() {
   }
 
   const inputStyles =
-    "bg-primary-5 p-2 border border-accentPink-1 rounded-md shadow-md focus:border-accentGreen-1 focus:outline-none focus:ring-0";
+    "bg-primary-5 p-2 border border-accentPink-1 rounded-md shadow-md focus:border-accentGreen-1 focus:outline-hidden focus:ring-0";
 
   useEffect(() => {
     if (state?.message === "message sent!") {
       toast.success("Message sent!");
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset nach Server-Action-Ergebnis, Refactoring in Folge-Feature
       setName("");
       setEmail("");
       setMessage("");
@@ -49,7 +50,7 @@ export default function Form() {
   return (
     <div className="w-full max-w-2xl scroll-mt-20 text-lg" id="contact">
       <p>
-        <span className="mb-4 block text-xl font-black uppercase tracking-wide text-accentPink-1">
+        <span className="mb-4 block text-xl font-black tracking-wide text-accentPink-1 uppercase">
           Contact me
         </span>
       </p>

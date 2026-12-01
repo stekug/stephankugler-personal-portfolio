@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html>
+    <html data-scroll-behavior="smooth">
       <body
         className={`${roboto.className} relative flex min-h-screen flex-col bg-black text-primary-1 antialiased`}
       >
