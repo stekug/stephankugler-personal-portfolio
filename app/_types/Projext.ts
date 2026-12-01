@@ -5,7 +5,7 @@ export interface Project {
   description: string;
   tech: string;
   github: string | null;
-  image: string;
+  image: string | null;
   type: string;
   video: string | null;
 }

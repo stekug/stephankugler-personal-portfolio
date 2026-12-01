@@ -24,14 +24,16 @@ export default function Project({ project }: Props) {
           <p className={`${robotoMono.className} pt-2`}>
             <TextExpander wordCount={30}>{description}</TextExpander>
           </p>
-          <Image
-            src={image}
-            width={150}
-            height={100}
-            alt={`${title}`}
-            quality={66}
-            className="mx-auto mt-4 rounded-3xl shadow-sm shadow-primary-2"
-          />
+          {image && (
+            <Image
+              src={image}
+              width={150}
+              height={100}
+              alt={`${title}`}
+              quality={66}
+              className="mx-auto mt-4 rounded-3xl shadow-sm shadow-primary-2"
+            />
+          )}
         </div>
         <span className="mt-4 block rounded-sm bg-primary-2 px-1 font-bold text-accentPink-1">
           tech stack

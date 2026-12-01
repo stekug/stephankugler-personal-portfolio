@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(git commit)",
+      "Bash(git commit *)",
+      "Bash(git * commit)",
+      "Bash(git * commit *)",
+      "Bash(git add *)",
+      "Bash(git add)",
+      "Bash(git * add *)",
+      "Bash(git push *)",
+      "Bash(git push)",
+      "Bash(git * push *)",
+      "Bash(git stash *)",
+      "Bash(git stash)",
+      "Bash(git reset *)",
+      "Bash(git reset)",
+      "Bash(git checkout *)",
+      "Bash(git switch *)",
+      "Bash(git merge *)",
+      "Bash(git rebase *)",
+      "Bash(git cherry-pick *)",
+      "Bash(git revert *)",
+      "Bash(git tag *)",
+      "Bash(gh pr create *)",
+      "Bash(gh pr merge *)"
+    ]
+  }
+}
