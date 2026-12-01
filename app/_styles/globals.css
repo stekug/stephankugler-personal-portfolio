@@ -1,6 +1,14 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+@source not "../../docs";
+
+/* Tailwind 4 Preflight setzt Buttons auf cursor: default, daher alter Stand */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 *::-webkit-scrollbar {
   display: none;
@@ -37,19 +45,19 @@
 /* Swiper Arrows & Hover */
 .swiper-button-next,
 .swiper-button-prev {
-  @apply text-accentGreen-1 !important;
+  @apply text-accentGreen-1!;
 }
 .swiper-button-next:hover,
 .swiper-button-prev:hover {
-  @apply text-accentPink-1 !important;
+  @apply text-accentPink-1!;
 }
 
 .swiper-pagination-bullet {
-  @apply bg-accentGreen-1 !important;
+  @apply bg-accentGreen-1!;
 }
 
 .swiper-pagination {
-  @apply absolute bottom-0 left-0 right-0 flex justify-center pb-4 !important; /* ⬅️ Immer unten, zentriert und mit Padding */
+  @apply absolute! right-0! bottom-0! left-0! flex! justify-center! pb-4!; /* ⬅️ Immer unten, zentriert und mit Padding */
 }
 
 html {
