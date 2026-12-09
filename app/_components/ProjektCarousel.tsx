@@ -1,6 +1,6 @@
 "use client";
 
-import projects from "@/data/projects.json";
+import { getProjectsByType } from "@/app/_lib/projects";
 import Project from "./Project";
 
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -11,9 +11,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 export default function ProjektCarousel() {
-  const filteredProjects = projects.filter(
-    (project) => project.type === "code",
-  );
+  const filteredProjects = getProjectsByType("code");
 
   return (
     <div className="relative">

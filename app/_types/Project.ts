@@ -1,3 +1,5 @@
+export type ProjectType = "code" | "3d";
+
 export interface Project {
   id: string;
   title: string;
@@ -6,8 +8,6 @@ export interface Project {
   tech: string;
   github: string | null;
   image: string | null;
-  type: string;
+  type: ProjectType;
   video: string | null;
 }
-
-export type ProjectVideo = Project["video"];

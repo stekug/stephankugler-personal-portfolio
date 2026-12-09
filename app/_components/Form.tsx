@@ -3,6 +3,8 @@
 import toast from "react-hot-toast";
 import { sendMessage } from "../_lib/actions";
 import { useActionState, useEffect, useState } from "react";
+import SectionContent from "./SectionContent";
+import SectionHeading from "./SectionHeading";
 
 const initialState = {
   message: "",
@@ -48,12 +50,8 @@ export default function Form() {
   }, [state]);
 
   return (
-    <div className="w-full max-w-2xl scroll-mt-20 text-lg" id="contact">
-      <p>
-        <span className="mb-4 block text-xl font-black tracking-wide text-accentPink-1 uppercase">
-          Contact me
-        </span>
-      </p>
+    <SectionContent id="contact" as="div" className="text-lg">
+      <SectionHeading>Contact me</SectionHeading>
       <div className="rounded-lg border border-accentPink-1">
         <p className="mt-4 px-4">
           If you have questions about my project, feel free to ask. I&apos;m
@@ -112,6 +110,6 @@ export default function Form() {
           </button>
         </form>
       </div>
-    </div>
+    </SectionContent>
   );
 }

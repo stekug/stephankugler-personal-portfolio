@@ -232,17 +232,17 @@ Ergebnis identisch zur heutigen Abfolge custom1/2/1/2/1. `key={index}` ist hier 
 
 Jeder Task endet mit `npx prettier --write <geänderte Dateien>` und grünem Quality Gate (`npm run typecheck && npm run lint && npm run build`).
 
-- **T-1** `LoremIpsum.tsx` und `ProgressBar.tsx` löschen. → AK-9, AK-23
-- **T-2** `app/_types/Projext.ts` nach `app/_types/Project.ts` umbenennen, `ProjectType` ergänzen, `ProjectVideo` vorerst behalten; Importe in `Project.tsx`, `Project3D.tsx`, `IframeVideo.tsx` auf `@/app/_types/Project` umstellen (`import type`). → AK-16, AK-17
-- **T-3** `app/_lib/projects.ts` anlegen (`getProjectsByType`, `PROJECT_DESCRIPTION_WORD_COUNT`); `ProjektCarousel` und `Projects3D` nutzen den Helfer. → AK-8
-- **T-4** `SectionHeading.tsx` anlegen und in `ProfileText` (2x), `Work`, `Work3D`, `Form` (ohne `<p>`-Wrapper) einsetzen. → AK-1
-- **T-5** `app/_lib/sections.ts` und `SectionContent.tsx` anlegen; `ProfileLogo` (home), `ProfileText` (about, `as="article"`), `Work`, `Work3D`, `Form` (`as="div"`) umstellen; Fragment in `Work` entfernen. → AK-2
-- **T-6** `Navigation.tsx` auf `SECTIONS` umstellen, `twMerge` entfernen; `Header.tsx` Prettier-formatieren. → AK-5, AK-14
-- **T-7** `SocialIcon.tsx` und `IconLink.tsx` anlegen; `ProfileLogo` (lg, 2x) und `Project` (md, nur bei `github`) umstellen; `Github.tsx`/`Linkedin.tsx` löschen. → AK-3, AK-4, AK-18, AK-19
-- **T-8** `ProjectButton` (`type="button"`, `twMerge`), `TextExpander` (`type="button"`, `aria-expanded`), `Work3D` (Toggle einmal definiert, funktionales Update). → AK-6, AK-15, AK-20
-- **T-9** `IframeVideo` mit `title`-Prop und `video: string`, `ProjectVideo` aus dem Typmodul entfernen; `Project3D` (`className=""` weg, `<hr>` gemäß R-1, `title` durchreichen, Word-Count-Konstante); `Project` (`alt={title}`, `key={tech}`, Word-Count-Konstante). AK-7 wird durch Beibehalten getrennter Karten mit Begründung (Abschnitt 1) erfüllt. → AK-7, AK-15, AK-22
-- **T-10** `AppToaster.tsx` anlegen; `app/page.tsx`: `Page`, `AppToaster`, `@/`-Importe, Hintergrund-Wechsel aus Liste. Toasts manuell auslösen und mit Vorher vergleichen (R-2). → AK-10, AK-15
-- **T-11** `SectionModul.tsx` Prettier-formatieren; Abschluss-Checks: `npx prettier --check` über alle geänderten/neuen Dateien, `grep -rn "LoremIpsum\|ProgressBar" app/`, `grep -rnE "#[0-9A-Fa-f]{6}" app/ --include=*.tsx`, `grep -rn "Capa_1\|dark:\|className=\"\"\|console.log\|: any" app/`, `grep -rn "use client" app/` (nur `Work3D`, `Form`, `TextExpander`, `ProjektCarousel`), `package.json` ohne Diff; Quality Gate. → AK-9, AK-10, AK-14, AK-17, AK-23, AK-26
+- [x] **T-1** `LoremIpsum.tsx` und `ProgressBar.tsx` löschen. → AK-9, AK-23
+- [x] **T-2** `app/_types/Projext.ts` nach `app/_types/Project.ts` umbenennen, `ProjectType` ergänzen, `ProjectVideo` vorerst behalten; Importe in `Project.tsx`, `Project3D.tsx`, `IframeVideo.tsx` auf `@/app/_types/Project` umstellen (`import type`). → AK-16, AK-17
+- [x] **T-3** `app/_lib/projects.ts` anlegen (`getProjectsByType`, `PROJECT_DESCRIPTION_WORD_COUNT`); `ProjektCarousel` und `Projects3D` nutzen den Helfer. → AK-8
+- [x] **T-4** `SectionHeading.tsx` anlegen und in `ProfileText` (2x), `Work`, `Work3D`, `Form` (ohne `<p>`-Wrapper) einsetzen. → AK-1
+- [x] **T-5** `app/_lib/sections.ts` und `SectionContent.tsx` anlegen; `ProfileLogo` (home), `ProfileText` (about, `as="article"`), `Work`, `Work3D`, `Form` (`as="div"`) umstellen; Fragment in `Work` entfernen. → AK-2
+- [x] **T-6** `Navigation.tsx` auf `SECTIONS` umstellen, `twMerge` entfernen; `Header.tsx` Prettier-formatieren. → AK-5, AK-14
+- [x] **T-7** `SocialIcon.tsx` und `IconLink.tsx` anlegen; `ProfileLogo` (lg, 2x) und `Project` (md, nur bei `github`) umstellen; `Github.tsx`/`Linkedin.tsx` löschen. → AK-3, AK-4, AK-18, AK-19
+- [x] **T-8** `ProjectButton` (`type="button"`, `twMerge`), `TextExpander` (`type="button"`, `aria-expanded`), `Work3D` (Toggle einmal definiert, funktionales Update). → AK-6, AK-15, AK-20
+- [x] **T-9** `IframeVideo` mit `title`-Prop und `video: string`, `ProjectVideo` aus dem Typmodul entfernen; `Project3D` (`className=""` weg, `<hr>` gemäß R-1, `title` durchreichen, Word-Count-Konstante); `Project` (`alt={title}`, `key={tech}`, Word-Count-Konstante). AK-7 wird durch Beibehalten getrennter Karten mit Begründung (Abschnitt 1) erfüllt. → AK-7, AK-15, AK-22
+- [x] **T-10** `AppToaster.tsx` anlegen; `app/page.tsx`: `Page`, `AppToaster`, `@/`-Importe, Hintergrund-Wechsel aus Liste. Toasts manuell auslösen und mit Vorher vergleichen (R-2). → AK-10, AK-15
+- [x] **T-11** `SectionModul.tsx` Prettier-formatieren; Abschluss-Checks: `npx prettier --check` über alle geänderten/neuen Dateien, `grep -rn "LoremIpsum\|ProgressBar" app/`, `grep -rnE "#[0-9A-Fa-f]{6}" app/ --include=*.tsx`, `grep -rn "Capa_1\|dark:\|className=\"\"\|console.log\|: any" app/`, `grep -rn "use client" app/` (nur `Work3D`, `Form`, `TextExpander`, `ProjektCarousel`), `package.json` ohne Diff; Quality Gate. → AK-9, AK-10, AK-14, AK-17, AK-23, AK-26
 - **T-12** Regression (Reviewer): Vorher/Nachher-Screenshots bei 375/768/1280 px für alle fünf Sections inkl. geöffneter 3D-Projekte und aufgeklapptem Text (OS-Farbschema notieren, R-1); Funktionstest Carousel (Pfeile, Pagination, Tastatur), Expander, 3D-Toggle (beide Buttons), Navigation-Scrollpositionen, Formular inkl. Erfolgs-/Fehler-Toast und Feld-Reset; DOM auf doppelte IDs prüfen. → AK-2, AK-4, AK-24, AK-25
 
 Empfohlene Commit-Schnitte (Owner committet selbst): je Task ein Commit, z. B. `Chore: Ungenutzte Komponenten entfernen` (T-1), `Refactor: Projekttyp-Datei umbenennen` (T-2), `Refactor: SectionHeading einführen` (T-4), `Fix: Externe Icon-Links barrierefrei und github null abfangen` (T-7) usw.
@@ -284,3 +284,9 @@ Empfohlene Commit-Schnitte (Owner committet selbst): je Task ein Commit, z. B. `
 3. `page.tsx`: Der automatische Hintergrund-Wechsel aus einer Liste wird umgesetzt.
 4. Überschriften bleiben `span`; die Umstellung auf `h2` ist out of scope.
 Das Design ist freigegeben.
+
+## Abweichungen
+- **T-2/T-3 (Reihenfolge):** `ProjectType` wurde in T-2 angelegt, `Project.type` blieb dort aber `string`. Erst in T-3 wurde auf `type: ProjectType` umgestellt, weil der JSON-Import sonst nicht zum Typ passt (Typecheck rot) und die Assertion erst in `app/_lib/projects.ts` existiert. Dadurch ist das Quality Gate nach jedem Task grün.
+- **T-9:** `ProjectVideo` wurde wie vorgesehen aus dem Typmodul entfernt (T-2 hatte den Typ vorübergehend behalten).
+- **T-10:** In `app/page.tsx` ist `key={index}` gesetzt (statt `Section.name`), da Funktionsnamen im Production-Build minifiziert werden können.
+- **T-11:** `git status`/`prettier --check` und alle grep-Checks wie geplant ausgeführt: keine Treffer für LoremIpsum/ProgressBar, Hex-Farben, `Capa_1`, `dark:`, `className=""`, `console.log`, `: any`; `"use client"` nur in `ProjektCarousel`, `Work3D`, `Form`, `TextExpander`; `package.json` ohne Diff.

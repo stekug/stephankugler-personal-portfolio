@@ -18,8 +18,10 @@ export default function TextExpander({ children, wordCount }: Props) {
     <span>
       {displayText}
       <button
+        type="button"
+        aria-expanded={isExpanded}
         className="border-b border-accentGreen-1 text-sm leading-3 text-accentGreen-1 hover:border-accentPink-1 hover:text-accentPink-1"
-        onClick={() => setIsExpanded(!isExpanded)}
+        onClick={() => setIsExpanded((expanded) => !expanded)}
       >
         {isExpanded ? "show less" : "show more"}
       </button>

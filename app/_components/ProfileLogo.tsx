@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import profilePic from "@/public/sk-profile-1.jpeg";
-import Github from "./Github";
-import Linkedin from "./Linkedin";
+import IconLink from "./IconLink";
+import SectionContent from "./SectionContent";
 
 export default function ProfileLogo() {
   return (
-    <section className="mt-10 scroll-mt-20" id="home">
+    <SectionContent id="home" className="mt-10">
       <Link
         href="/"
         className="z-10 flex flex-col items-center rounded-full py-5"
@@ -24,7 +24,7 @@ export default function ProfileLogo() {
       <div>
         <p className="mx-auto max-w-md py-5 text-center text-4xl font-normal">
           Hello, my name is{" "}
-          <span className="font-black uppercase text-accentGreen-1">
+          <span className="font-black text-accentGreen-1 uppercase">
             Stephan Kugler.
           </span>{" "}
           I <span className="font-black text-accentPink-1">create</span>,{" "}
@@ -35,16 +35,19 @@ export default function ProfileLogo() {
       </div>
 
       <div className="flex justify-center gap-10 py-5">
-        <Link href="https://github.com/stekug" target="_blank">
-          <Github className="h-12 w-12 fill-accentGreen-1 transition-all duration-500 hover:scale-110 hover:fill-accentPink-1" />
-        </Link>
-        <Link
+        <IconLink
+          href="https://github.com/stekug"
+          icon="github"
+          label="GitHub profile"
+          size="lg"
+        />
+        <IconLink
           href="https://www.linkedin.com/in/stephan-kugler-149163115/"
-          target="_blank"
-        >
-          <Linkedin className="h-12 w-12 fill-accentGreen-1 transition-all duration-500 hover:scale-110 hover:fill-accentPink-1" />
-        </Link>
+          icon="linkedin"
+          label="LinkedIn profile"
+          size="lg"
+        />
       </div>
-    </section>
+    </SectionContent>
   );
 }

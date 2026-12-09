@@ -1,8 +1,8 @@
 import Project3D from "./Project3D";
-import projects from "@/data/projects.json";
+import { getProjectsByType } from "@/app/_lib/projects";
 
 export default function Projects3D() {
-  const filteredProjects = projects.filter((project) => project.type === "3d");
+  const filteredProjects = getProjectsByType("3d");
 
   return (
     <div className="mt-4">
