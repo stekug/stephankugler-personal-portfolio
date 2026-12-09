@@ -277,3 +277,10 @@ Empfohlene Commit-Schnitte (Owner committet selbst): je Task ein Commit, z. B. `
 | AK-24 | T-12 |
 | AK-25 | T-12 |
 | AK-26 | T-11 |
+
+## Entscheidungen des Owners (Gate 2)
+1. Trennlinie in `Project3D`: Variante (a), immer pink, kein `dark:`.
+2. LinkedIn-Tooltip: Das `<title>` entfällt, beide Icons bekommen ihren Namen über `aria-label`.
+3. `page.tsx`: Der automatische Hintergrund-Wechsel aus einer Liste wird umgesetzt.
+4. Überschriften bleiben `span`; die Umstellung auf `h2` ist out of scope.
+Das Design ist freigegeben.
