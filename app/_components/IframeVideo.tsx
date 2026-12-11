@@ -1,16 +1,15 @@
-import { ProjectVideo } from "../_types/Projext";
-
 interface Props {
-  video: ProjectVideo;
+  video: string;
+  title: string;
 }
 
-export default function IframeVideo({ video }: Props) {
+export default function IframeVideo({ video, title }: Props) {
   return (
     <div className="relative mt-4 h-0 overflow-hidden pb-[56.25%]">
       <iframe
-        className="absolute left-0 top-0 h-full w-full"
-        title="YouTube video player"
-        src={video ?? ""}
+        className="absolute top-0 left-0 h-full w-full"
+        title={`${title} – video`}
+        src={video}
         allowFullScreen
       />
     </div>

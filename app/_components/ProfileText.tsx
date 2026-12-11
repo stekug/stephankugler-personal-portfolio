@@ -1,12 +1,12 @@
+import SectionContent from "./SectionContent";
 import TechElement from "./TechElement";
+import SectionHeading from "./SectionHeading";
 
 export default function ProfileText() {
   return (
     <>
-      <article className="mb-8 max-w-2xl scroll-mt-20 text-lg" id="about">
-        <span className="mb-4 block text-xl font-black uppercase tracking-wide text-accentPink-1">
-          Behind the code
-        </span>
+      <SectionContent id="about" as="article" className="mb-8 text-lg">
+        <SectionHeading>Behind the code</SectionHeading>
         <p className="mb-4">
           Hi, I’m Stephan, a software developer with a background in 3D motion
           design. My journey started in the creative industry, working on visual
@@ -25,11 +25,9 @@ export default function ProfileText() {
           When I’m not coding, you’ll probably find me riding my gravel bike,
           playing guitar, or diving into the latest tech trends. 🚀
         </p>
-      </article>
+      </SectionContent>
       <section className="w-full max-w-2xl text-lg">
-        <span className="mb-4 block text-xl font-black uppercase tracking-wide text-accentPink-1">
-          My current tech stack
-        </span>
+        <SectionHeading>My current tech stack</SectionHeading>
         <div>
           <p>
             These are technologies I use in my day to day work and I´m learning

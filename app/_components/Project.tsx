@@ -1,9 +1,9 @@
 import { robotoMono } from "@/app/_components/fonts";
 import Image from "next/image";
-import type { Project } from "@/app/_types/Projext";
+import type { Project } from "@/app/_types/Project";
 import TextExpander from "./TextExpander";
-import Github from "./Github";
-import Link from "next/link";
+import IconLink from "./IconLink";
+import { PROJECT_DESCRIPTION_WORD_COUNT } from "@/app/_lib/projects";
 
 interface Props {
   project: Project;
@@ -22,14 +22,16 @@ export default function Project({ project }: Props) {
         </span>
         <div className="flex flex-col">
           <p className={`${robotoMono.className} pt-2`}>
-            <TextExpander wordCount={30}>{description}</TextExpander>
+            <TextExpander wordCount={PROJECT_DESCRIPTION_WORD_COUNT}>
+              {description}
+            </TextExpander>
           </p>
           {image && (
             <Image
               src={image}
               width={150}
               height={100}
-              alt={`${title}`}
+              alt={title}
               quality={66}
               className="mx-auto mt-4 rounded-3xl shadow-xs shadow-primary-2"
             />
@@ -39,17 +41,21 @@ export default function Project({ project }: Props) {
           tech stack
         </span>
         <p className={`${robotoMono.className} flex flex-wrap gap-1 py-1`}>
-          {techArray.map((tech, index) => (
-            <span className="rounded-xs bg-primary-2 px-1 text-xs" key={index}>
+          {techArray.map((tech) => (
+            <span className="rounded-xs bg-primary-2 px-1 text-xs" key={tech}>
               {tech}
             </span>
           ))}
         </p>
-        <div className="pt-2">
-          <Link href={`${github}`} target="_blank">
-            <Github className="h-8 w-8 fill-accentGreen-1 transition-all duration-500 hover:scale-110 hover:fill-accentPink-1" />
-          </Link>
-        </div>
+        {github && (
+          <div className="pt-2">
+            <IconLink
+              href={github}
+              icon="github"
+              label={`${title} on GitHub`}
+            />
+          </div>
+        )}
       </div>
     </div>
   );
