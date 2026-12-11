@@ -83,4 +83,4 @@ Vom Owner entschieden:
 1. **Animation:** Statisch, keine Animation (Empfehlung übernommen).
 2. **Scrollverhalten / Komposition (revidiert):** Der Hintergrund soll sich beim Weiterscrollen immer wieder an verschiedenen Stellen blurry ändern. Er muss nicht zufällig sein, soll aber nicht einfach ein großer Verlauf sein. Die Blobs sind also über die Seitenhöhe verteilt und scrollen mit; verschiedene Farbbereiche wandern beim Scrollen durchs Bild, weiche Übergänge, keine harten Kanten. Die ursprüngliche Empfehlung (fixiert, einheitlich) wurde vom Owner verworfen.
 
-**Freigabe Gate 1:** Ausstehend, da die Requirements (Akzeptanzkriterien) nach der geänderten Entscheidung 2 angepasst werden müssen.
+**Freigabe Gate 1:** Überarbeitete Requirements vom Owner freigegeben (inkl. AK-19 mit 50 KB).
