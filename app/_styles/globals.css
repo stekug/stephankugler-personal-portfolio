@@ -35,6 +35,60 @@
     animation: rotate 1s infinite linear;
   }
 
+  /* Dekorativer, statischer Seitenhintergrund (Blobs aus radial-gradients).
+     Jede Ebene wiederholt sich vertikal mit eigener Periode. */
+  .page-background {
+    background-color: theme("colors.surface.1");
+    background-image: linear-gradient(
+      to bottom,
+      theme("colors.surface.1"),
+      theme("colors.surface.2"),
+      theme("colors.surface.1")
+    );
+
+    @supports (height: 1lvh) and (color: color-mix(in srgb, red, blue)) {
+      background-image:
+        radial-gradient(
+          clamp(220px, 45%, 700px) 55lvh at 18% 50%,
+          color-mix(in srgb, theme("colors.accentPink.7") 12%, transparent),
+          transparent
+        ),
+        radial-gradient(
+          clamp(220px, 45%, 700px) 55lvh at 82% 50%,
+          color-mix(in srgb, theme("colors.surface.2") 80%, transparent),
+          transparent
+        ),
+        radial-gradient(
+          clamp(180px, 35%, 560px) 45lvh at 68% 50%,
+          color-mix(in srgb, theme("colors.accentGreen.2") 6%, transparent),
+          transparent
+        ),
+        radial-gradient(
+          clamp(220px, 45%, 700px) 60lvh at 32% 50%,
+          color-mix(in srgb, theme("colors.accentPink.5") 8%, transparent),
+          transparent
+        ),
+        radial-gradient(
+          clamp(260px, 60%, 900px) 85lvh at 55% 50%,
+          color-mix(in srgb, theme("colors.primary.2") 80%, transparent),
+          transparent
+        );
+      background-size:
+        100% 160lvh,
+        100% 160lvh,
+        100% 230lvh,
+        100% 290lvh,
+        100% 370lvh;
+      background-position:
+        0 -40lvh,
+        0 40lvh,
+        0 -50lvh,
+        0 55lvh,
+        0 115lvh;
+      background-repeat: repeat-y;
+    }
+  }
+
   @keyframes rotate {
     to {
       transform: rotate(1turn);
