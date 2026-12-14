@@ -13,10 +13,7 @@ export default function Page() {
     <>
       <AppToaster />
       {SECTION_COMPONENTS.map((Section, index) => (
-        <SectionModul
-          key={index}
-          customBg={index % 2 === 0 ? "bg-custom1" : "bg-custom2"}
-        >
+        <SectionModul key={index}>
           <Section />
         </SectionModul>
       ))}
