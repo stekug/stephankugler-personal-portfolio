@@ -4,6 +4,7 @@ import { roboto } from "./_components/fonts";
 
 import "@/app/_styles/globals.css";
 import Header from "./_components/Header";
+import PageBackground from "./_components/PageBackground";
 
 export const metadata: Metadata = {
   title: "Stephan Kugler - portfolio",
@@ -18,8 +19,9 @@ export default function RootLayout({
   return (
     <html data-scroll-behavior="smooth">
       <body
-        className={`${roboto.className} relative flex min-h-screen flex-col bg-black text-primary-1 antialiased`}
+        className={`${roboto.className} relative isolate flex min-h-screen flex-col bg-surface-1 text-primary-1 antialiased`}
       >
+        <PageBackground />
         <Header />
         <div>
           <main>{children}</main>
