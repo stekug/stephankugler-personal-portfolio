@@ -186,10 +186,10 @@ Keine Breakpoint-spezifischen Klassen nötig. Prozent- und `clamp()`-Werte skali
 
 Jeder Task endet mit grünem Quality Gate (`npm run typecheck && npm run lint && npm run build`, AK-23) und `npx prettier --write` auf den geänderten Dateien.
 
-- **T-1: Baseline + Farb-Token.** Lighthouse-Performance (Mobile) und Transfergröße auf dem aktuellen Stand messen und Werte im PR-Text notieren. In `tailwind.config.ts` `colors.surface.1/2` ergänzen; `custom1/2` bleiben vorerst bestehen, damit der Build grün bleibt. (AK-8, AK-18/AK-19 Baseline, AK-23)
-- **T-2: Hintergrund-CSS.** In `globals.css` die Klasse `.page-background` mit Fallback-Verlauf und `@supports`-Block mit den 5 Ebenen laut Tabelle anlegen. Im kompilierten CSS prüfen, dass die Token-Farben mit Alpha korrekt aufgelöst werden (R-2). Die Klasse ist noch ungenutzt. (AK-2, AK-3, AK-4, AK-5, AK-6, AK-8, AK-9, AK-17, AK-19, AK-21, AK-23)
-- **T-3: `PageBackground` + Layout.** `app/_components/PageBackground.tsx` anlegen. In `layout.tsx` als erstes Kind von `<body>` einbinden, `isolate` ergänzen, `bg-black` → `bg-surface-1`. Die Sections decken die Ebene noch ab, die Optik bleibt also unverändert. Prüfen: Ebene liegt hinter Nav/Toaster, ist im Accessibility-Tree nicht sichtbar und fängt keine Klicks ab. (AK-12, AK-13, AK-15, AK-16, AK-20, AK-23)
-- **T-4: Section-Hintergründe entfernen.** `customBg` aus `page.tsx` und `SectionModul.tsx` entfernen. `backgroundImage.custom1/custom2` aus `tailwind.config.ts` löschen. Per Suche bestätigen, dass `custom1`/`custom2` in `app/` nicht mehr vorkommen. Section-Abstände unverändert (`p-10`). (AK-1, AK-7, AK-10, AK-22, AK-23)
+- [x] **T-1: Baseline + Farb-Token.** Lighthouse-Performance (Mobile) und Transfergröße auf dem aktuellen Stand messen und Werte im PR-Text notieren. In `tailwind.config.ts` `colors.surface.1/2` ergänzen; `custom1/2` bleiben vorerst bestehen, damit der Build grün bleibt. (AK-8, AK-18/AK-19 Baseline, AK-23)
+- [x] **T-2: Hintergrund-CSS.** In `globals.css` die Klasse `.page-background` mit Fallback-Verlauf und `@supports`-Block mit den 5 Ebenen laut Tabelle anlegen. Im kompilierten CSS prüfen, dass die Token-Farben mit Alpha korrekt aufgelöst werden (R-2). Die Klasse ist noch ungenutzt. (AK-2, AK-3, AK-4, AK-5, AK-6, AK-8, AK-9, AK-17, AK-19, AK-21, AK-23)
+- [x] **T-3: `PageBackground` + Layout.** `app/_components/PageBackground.tsx` anlegen. In `layout.tsx` als erstes Kind von `<body>` einbinden, `isolate` ergänzen, `bg-black` → `bg-surface-1`. Die Sections decken die Ebene noch ab, die Optik bleibt also unverändert. Prüfen: Ebene liegt hinter Nav/Toaster, ist im Accessibility-Tree nicht sichtbar und fängt keine Klicks ab. (AK-12, AK-13, AK-15, AK-16, AK-20, AK-23)
+- [x] **T-4: Section-Hintergründe entfernen.** `customBg` aus `page.tsx` und `SectionModul.tsx` entfernen. `backgroundImage.custom1/custom2` aus `tailwind.config.ts` löschen. Per Suche bestätigen, dass `custom1`/`custom2` in `app/` nicht mehr vorkommen. Section-Abstände unverändert (`p-10`). (AK-1, AK-7, AK-10, AK-22, AK-23)
 - **T-5: Verifikation und Feinjustierung.** Bei 360/768/1440 px Breite durchscrollen, auch mit geöffnetem 3D-Bereich, ausgeklapptem TextExpander und sichtbarem Toast. Prüfen: keine harten Kanten, in jedem 100vh-Schritt ein Farbbereichswechsel, Nachbarn unterschiedlich, kein horizontaler Scrollbalken, keine Lücken oben/unten. Kontrast an den hellsten Stellen per DevTools messen (`primary-1` ≥ 4,5:1, `accentPink-1` groß ≥ 3:1). Mobile Adressleiste testen (DevTools Device Mode bzw. echtes Gerät). 4x-CPU-Throttling, Lighthouse Mobile gegen Baseline (≤ −5 Punkte), Transferzuwachs ≤ 50 KB. Fallback per DevTools prüfen (`@supports`-Block deaktivieren). Bei Bedarf Alphas/Positionen innerhalb des Budgets justieren. (AK-1, AK-2, AK-4, AK-6, AK-9, AK-11, AK-14, AK-15, AK-16, AK-18, AK-19, AK-21, AK-22, AK-23)
 - **T-6 (nur bei Owner-Entscheidung R-1 b):** Minimale Kontrast-Anpassung des Zeichenzählers im Warnzustand in `Form.tsx`. (AK-11)
 
@@ -227,3 +227,16 @@ Commit-Vorschläge (der Owner committet selbst):
 | AK-21 | T-2, T-5 |
 | AK-22 | T-4, T-5 |
 | AK-23 | T-1 bis T-5 |
+
+## Entscheidungen des Owners
+
+1. **Kleiner pinker Text:** Variante a. Als bekannte Einschränkung festhalten, Behebung im Folge-Feature `refactor-contact-form`. Kein T-6.
+2. **Overscroll-Farbe:** Dunkelblau (`bg-surface-1`) statt Schwarz ist in Ordnung.
+3. **Styling in `globals.css`:** Ausnahme von "ausschließlich Tailwind" für `.page-background` ist in Ordnung.
+
+## Abweichungen
+
+- T-1: Lighthouse-Baseline und Transfergröße konnten vom FE-Agent nicht gemessen werden (kein Browser). Der Owner misst vor dem Merge (Stand `main` vs. Branch).
+- T-1/T-4: `npx prettier --write` hat `tailwind.config.ts` komplett von einfachen auf doppelte Anführungszeichen umformatiert (Projektkonvention). Der Diff ist daher größer als die inhaltliche Änderung.
+- T-2: Transparenz über `color-mix(in srgb, theme("colors.x") N%, transparent)` statt `theme(... / N%)` (im Design als Alternative vorgesehen). Kompiliertes CSS geprüft, Farben werden zu Token-Hexwerten mit Alpha aufgelöst.
+- T-5 (Verifikation im Browser) ist offen und liegt beim Owner.
