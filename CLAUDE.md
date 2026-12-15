@@ -19,7 +19,7 @@ Next.js 15 (App Router) · React 19 · TypeScript (strict) · Tailwind CSS 3 · 
 - `app/_types/` – gemeinsame Typen
 - `app/_styles/globals.css` – globale Styles
 - `data/projects.json` – Projektdaten (Quelle für Carousel/3D-Projekte)
-- `docs/specs/<slug>/` – Artefakte des Agent-Workflows
+- `docs/specs/<slug>/` – Artefakte des Agent-Workflows (lokal, per `.gitignore` nicht im Repo; nie committen)
 
 ## Konventionen
 - Server Components by default; `"use client"` nur wenn Hooks/Events/Browser-APIs nötig sind, so klein wie möglich.
